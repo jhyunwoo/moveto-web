@@ -1,11 +1,11 @@
 "use client"
 
-import { useRecoilState } from "recoil"
+import { useAtom } from "jotai"
 import PopUpLayout from "./PopUpLayout"
 import { confirmActionState } from "@/lib/recoil"
 
 export default function ConfirmAction() {
-  const [confirmAction, setConfirmAction] = useRecoilState(confirmActionState)
+  const [confirmAction, setConfirmAction] = useAtom(confirmActionState)
   function runAction() {
     confirmAction.action()
     setConfirmAction({ message: "", action: () => {} })

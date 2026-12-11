@@ -2,10 +2,10 @@
 
 import { accessCode } from "@/lib/recoil"
 import { useState } from "react"
-import { useResetRecoilState } from "recoil"
+import { useResetAtom } from "jotai/utils"
 
 export default function AccessCode({ code }: { code: string }) {
-  const resetAccessCode = useResetRecoilState(accessCode)
+  const resetAccessCode = useResetAtom(accessCode)
   const shareCode = code.replace(" ", "_")
   const [copy, setCopy] = useState("")
 

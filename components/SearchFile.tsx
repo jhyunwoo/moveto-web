@@ -3,7 +3,7 @@
 import { MagnifyingGlassCircleIcon } from "@heroicons/react/24/outline"
 import { useForm, SubmitHandler } from "react-hook-form"
 import { useEffect, useState } from "react"
-import { useSetRecoilState } from "recoil"
+import { useSetAtom } from "jotai"
 import { alertState, loadingState } from "@/lib/recoil"
 import { useRouter, useSearchParams } from "next/navigation"
 import FileDownloadButton from "./FileDownloadButton"
@@ -27,8 +27,8 @@ export default function SearchFile({ ip }: { ip: string | null }) {
   const [text, setText] = useState("")
   const [isLink, setIsLink] = useState(false)
 
-  const setAlert = useSetRecoilState(alertState)
-  const setLoading = useSetRecoilState(loadingState)
+  const setAlert = useSetAtom(alertState)
+  const setLoading = useSetAtom(loadingState)
 
   const params = useSearchParams()
   const paramsCode = params.get("c")?.replace("_", " ")

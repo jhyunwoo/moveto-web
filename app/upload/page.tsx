@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import CenterLayout from "@/components/CenterLayout"
-import { useRecoilState, useRecoilValue } from "recoil"
+import { useAtom, useAtomValue } from "jotai"
 import { accessCode, shareTimeState, fileSizeState } from "@/lib/recoil"
 import FileUpload from "./FileUpload"
 import LinkUpload from "./LinkUpload"
@@ -18,9 +18,9 @@ export default function Upload() {
   const [share, setShare] = useState("File")
   const { data: session, status } = useSession()
   const { storageData, storageLoading } = useStorage()
-  const [shareTime, setShareTime] = useRecoilState(shareTimeState)
-  const fileSize = useRecoilValue(fileSizeState)
-  const code = useRecoilValue(accessCode)
+  const [shareTime, setShareTime] = useAtom(shareTimeState)
+  const fileSize = useAtomValue(fileSizeState)
+  const code = useAtomValue(accessCode)
   const { userStorage, userTime, planLimitStatus } = usePlanLimit()
   function addTime(add: number) {
     if (shareTime + add > userTime) {

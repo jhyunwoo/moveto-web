@@ -9,7 +9,7 @@ import React, {
   FormEvent,
 } from "react"
 import { TrashIcon } from "@heroicons/react/24/outline"
-import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil"
+import { useAtom, useAtomValue, useSetAtom } from "jotai"
 import {
   accessCode,
   alertState,
@@ -26,15 +26,15 @@ export default function FileUpload() {
   const [files, setFiles] = useState<File[]>([])
   const [progress, setProgress] = useState(0)
   const [progressMessage, setProgressMessage] = useState("")
-  const [fileSize, setFileSize] = useRecoilState(fileSizeState)
+  const [fileSize, setFileSize] = useAtom(fileSizeState)
   const { userStorage, userTime } = usePlanLimit()
 
-  const setAccessCode = useSetRecoilState(accessCode)
-  const setAlert = useSetRecoilState(alertState)
-  const setLoading = useSetRecoilState(loadingState)
-  const shareTime = useRecoilValue(shareTimeState)
+  const setAccessCode = useSetAtom(accessCode)
+  const setAlert = useSetAtom(alertState)
+  const setLoading = useSetAtom(loadingState)
+  const shareTime = useAtomValue(shareTimeState)
 
-  const workerRef = useRef<Worker>()
+  const workerRef = useRef<Worker | undefined>(undefined)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {

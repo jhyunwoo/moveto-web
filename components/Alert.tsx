@@ -1,12 +1,12 @@
 "use client"
 
 import { alertState } from "@/lib/recoil"
-import { useRecoilValue, useSetRecoilState } from "recoil"
+import { useAtomValue, useSetAtom } from "jotai"
 import PopUpLayout from "./PopUpLayout"
 
 export default function Alert() {
-  const alertInfo = useRecoilValue(alertState)
-  const setAlert = useSetRecoilState(alertState)
+  const alertInfo = useAtomValue(alertState)
+  const setAlert = useSetAtom(alertState)
 
   return (
     <>

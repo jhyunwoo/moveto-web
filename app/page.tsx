@@ -5,7 +5,7 @@ import { headers } from "next/headers"
 import Link from "next/link"
 
 type Props = {
-  searchParams: { [key: string]: string | undefined }
+  searchParams: Promise<{ [key: string]: string | undefined }>
 }
 
 function ogImage(c: string) {
@@ -15,9 +15,8 @@ function ogImage(c: string) {
   return ["/images/moveto-og.png"]
 }
 
-export async function generateMetadata({
-  searchParams,
-}: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const searchParams = await props.searchParams;
   try {
     let { c } = searchParams
 
@@ -51,8 +50,8 @@ export async function generateMetadata({
   }
 }
 
-export default function Home() {
-  const ip = headers().get("x-forwarded-for")
+export default async function Home() {
+  const ip = (await headers()).get("x-forwarded-for")
 
   return (
     <div className=" flex min-h-screen w-full flex-col items-center justify-center p-8 dark:text-white sm:pt-16">

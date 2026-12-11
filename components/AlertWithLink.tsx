@@ -2,11 +2,11 @@
 
 import { alertWithLinkState } from "@/lib/recoil"
 import Link from "next/link"
-import { useRecoilState } from "recoil"
+import { useAtom } from "jotai"
 import PopUpLayout from "./PopUpLayout"
 
 export default function AlertWithLink() {
-  const [alert, setAlert] = useRecoilState(alertWithLinkState)
+  const [alert, setAlert] = useAtom(alertWithLinkState)
 
   return (
     <>

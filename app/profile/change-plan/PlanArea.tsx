@@ -1,14 +1,14 @@
 "use client"
 
 import { useState } from "react"
-import { useSetRecoilState } from "recoil"
+import { useSetAtom } from "jotai"
 import { alertWithLinkState } from "@/lib/recoil"
 import PlanButton from "./PlanButton"
 
 export default function PlanArea() {
   const [plan, setPlan] = useState("")
 
-  const setAlert = useSetRecoilState(alertWithLinkState)
+  const setAlert = useSetAtom(alertWithLinkState)
 
   function selectPlan(planType: string) {
     if (plan === planType) {
