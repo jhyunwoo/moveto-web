@@ -1,39 +1,19 @@
-import { atom } from "recoil"
+import { atom } from "jotai"
+import { atomWithReset } from "jotai/utils"
 
-const accessCode = atom({
-  key: "accessCode",
-  default: "",
-})
+const accessCode = atomWithReset("")
 
-const alertState = atom({
-  key: "alertState",
-  default: { message: "", warn: false, error: false },
-})
+const alertState = atom({ message: "", warn: false, error: false })
 
-const alertWithLinkState = atom({
-  key: "alertWithLinkState",
-  default: { message: "", link: "" },
-})
+const alertWithLinkState = atom({ message: "", link: "" })
 
-const loadingState = atom({
-  key: "loadingState",
-  default: false,
-})
+const loadingState = atom(false)
 
-const confirmActionState = atom({
-  key: "confirmActionState",
-  default: { message: "", action: () => {} },
-})
+const confirmActionState = atom({ message: "", action: () => {} })
 
-const fileSizeState = atom({
-  key: "fileSizeState",
-  default: 0,
-})
+const fileSizeState = atom(0)
 
-const shareTimeState = atom({
-  key: "shareTimeState",
-  default: 5,
-})
+const shareTimeState = atom(5)
 
 export {
   accessCode,

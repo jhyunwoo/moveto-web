@@ -2,7 +2,7 @@
 
 import { alertState, confirmActionState, loadingState } from "@/lib/recoil"
 import { TrashIcon } from "@heroicons/react/24/outline"
-import { useSetRecoilState } from "recoil"
+import { useSetAtom } from "jotai"
 
 export default function DeleteShare({
   id,
@@ -11,9 +11,9 @@ export default function DeleteShare({
   id: string
   mutate: () => {}
 }) {
-  const setAlert = useSetRecoilState(alertState)
-  const setLoading = useSetRecoilState(loadingState)
-  const setConfirmAction = useSetRecoilState(confirmActionState)
+  const setAlert = useSetAtom(alertState)
+  const setLoading = useSetAtom(loadingState)
+  const setConfirmAction = useSetAtom(confirmActionState)
 
   async function deleteShare(shareId: string) {
     setLoading(true)

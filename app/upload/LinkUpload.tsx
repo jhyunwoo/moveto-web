@@ -1,7 +1,7 @@
 "use client"
 
 import { useForm, SubmitHandler } from "react-hook-form"
-import { useRecoilValue, useSetRecoilState } from "recoil"
+import { useAtomValue, useSetAtom } from "jotai"
 import {
   accessCode,
   alertState,
@@ -23,10 +23,10 @@ export default function LinkUpload() {
     watch,
   } = useForm<Inputs>()
 
-  const setAccessCode = useSetRecoilState(accessCode)
-  const setLoading = useSetRecoilState(loadingState)
-  const setAlert = useSetRecoilState(alertState)
-  const shareTime = useRecoilValue(shareTimeState)
+  const setAccessCode = useSetAtom(accessCode)
+  const setLoading = useSetAtom(loadingState)
+  const setAlert = useSetAtom(alertState)
+  const shareTime = useAtomValue(shareTimeState)
   const { userTime, planLimitStatus } = usePlanLimit()
 
   const onSubmit: SubmitHandler<Inputs> = async (data) => {
